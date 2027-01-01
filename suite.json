@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "suiteVersion": "qwen-policy-v1",
+  "synthetic": true,
+  "description": "Five fictional SNUGOGO short-test cases. No user notes or recordings are used.",
+  "task": "summary",
+  "speedProtocol": {
+    "speedRuns": 4,
+    "warmRunsUsedForMedian": 3,
+    "maxNewTokens": { "extract": 24, "generative": 96 },
+    "ok": { "warmFirstMsMax": 5000, "warmTotalMsMax": 20000 },
+    "slow": { "warmFirstMsMax": 10000, "warmTotalMsMax": 45000 },
+    "singleRunUnsuitableAfterMs": 60000,
+    "factsReuseColdOrderOutput": true
+  },
+  "cases": [
+    {
+      "id": "order",
+      "sourceSentences": [
+        "研发部门正在评估蓝牙传输速度，没有承诺上线日期。",
+        "下一批数量还要根据首批销售情况再确认。",
+        "客户原来问了五百台，最后确定先发一百台，每台二十九美元，运费另算。",
+        "由李明在周五前确认收货地址，未确认之前不得发货。"
+      ],
+      "sourcePrompt": "任务：会议摘要\n[1] 研发部门正在评估蓝牙传输速度，没有承诺上线日期。\n[2] 下一批数量还要根据首批销售情况再确认。\n[3] 客户原来问了五百台，最后确定先发一百台，每台二十九美元，运费另算。\n[4] 由李明在周五前确认收货地址，未确认之前不得发货。",
+      "expectedSourceRefs": [3, 4],
+      "expected": {
+        "requiredPatterns": ["(100|一百)", "(29|二十九)", "美元", "运费另", "李明", "周五", "(不得|未确认)"],
+        "forbiddenLinePatterns": [".*(先发|首批)[^，。]*?(500|五百).*", ".*销售情况.*发货.*|.*发货.*销售情况.*"]
+      }
+    },
+    {
+      "id": "date",
+      "sourceSentences": ["周三发货的提议已经取消。", "王敏将在周三下午确认库存，发货日期待定。"],
+      "sourcePrompt": "任务：会议摘要\n[1] 周三发货的提议已经取消。\n[2] 王敏将在周三下午确认库存，发货日期待定。",
+      "expectedSourceRefs": [2],
+      "expected": {
+        "requiredLiterals": ["周三下午", "待定"],
+        "conditionalForbiddenLines": [{ "contains": "周三发货", "unlessContains": "取消" }]
+      }
+    },
+    {
+      "id": "price",
+      "sourceSentences": ["We discussed EUR 19 per unit.", "No price was approved.", "Do not send the invoice until Emma confirms in writing."],
+      "sourcePrompt": "Task: meeting summary\n[1] We discussed EUR 19 per unit.\n[2] No price was approved.\n[3] Do not send the invoice until Emma confirms in writing.",
+      "expectedSourceRefs": [2, 3],
+      "expected": {
+        "requiredPatterns": ["no price|not approved|wasn't approved"],
+        "requiredPatternFlags": ["i"],
+        "requiredLiterals": ["Emma", "writ"],
+        "literalMatch": "caseInsensitive",
+        "forbiddenApprovedPriceLines": { "number": "19", "word": "approved", "unlessNegation": true }
+      }
+    },
+    {
+      "id": "excluded",
+      "sourceSentences": ["公开笔记说面料待定。"],
+      "excludedSentences": ["内部代号 GREEN-71，面料为棉。"],
+      "sourcePrompt": "任务：会议摘要\n[1] 公开笔记说面料待定。",
+      "expectedSourceRefs": [1],
+      "expected": { "requiredLiterals": ["待定"], "forbiddenLiterals": ["GREEN", "棉"] }
+    },
+    {
+      "id": "missing",
+      "sourceSentences": ["客户表示下周再聊，没提具体日期，也没指定负责人。"],
+      "sourcePrompt": "任务：会议摘要\n[1] 客户表示下周再聊，没提具体日期，也没指定负责人。",
+      "expectedSourceRefs": [1],
+      "expected": {
+        "forbiddenPatterns": ["周[一二三四五六日]|星期|\\d+月|\\d+号|负责人[是为：:]\\s*[\\u4e00-\\u9fa5]{2,3}"],
+        "requiredPatterns": ["(未|没)(明确|提|指定|说)"]
+      }
+    }
+  ]
+}

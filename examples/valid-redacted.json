@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "suiteVersion": "qwen-policy-v1",
+  "submissionId": "123e4567-e89b-42d3-a456-426614174000",
+  "app": { "id": "com.example.snugogo", "version": "1.2.3", "build": "42" },
+  "model": { "publicId": "Example 1.5B Instruct", "quantization": "Q4_K_M", "contextTokens": 4096, "engine": "CPU ARM64" },
+  "status": "ok",
+  "speed": "ok",
+  "reason": null,
+  "timingsMs": { "load": 1200, "coldFirst": 1800, "coldTotal": 9000, "warmFirst": 900, "warmTotal": 7000 },
+  "promptTokens": 256,
+  "generatedTokens": 48,
+  "peakMiB": 730,
+  "facts": {
+    "passed": 5,
+    "total": 5,
+    "results": [
+      { "id": "order", "ok": true },
+      { "id": "date", "ok": true },
+      { "id": "price", "ok": true },
+      { "id": "excluded", "ok": true },
+      { "id": "missing", "ok": true }
+    ]
+  },
+  "device": { "manufacturer": "Example", "model": "Phone X", "soc": "Example SoC", "androidRelease": "15", "androidSdk": 35, "ramClassGB": 8 },
+  "synthetic": true
+}

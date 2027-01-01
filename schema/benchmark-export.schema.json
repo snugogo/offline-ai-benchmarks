@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://snugogo.invalid/schemas/benchmark-export-v1.schema.json",
+  "title": "SNUGOGO synthetic benchmark export",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "suiteVersion", "submissionId", "app", "model", "status", "speed", "reason", "timingsMs", "promptTokens", "generatedTokens", "peakMiB", "facts", "device", "synthetic"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "suiteVersion": { "const": "qwen-policy-v1" },
+    "submissionId": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$" },
+    "app": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "version", "build"],
+      "properties": {
+        "id": { "type": "string", "maxLength": 160 },
+        "version": { "type": "string", "maxLength": 64 },
+        "build": { "type": "string", "maxLength": 64 }
+      }
+    },
+    "model": {
+      "type": "object", "additionalProperties": false,
+      "required": ["publicId", "quantization", "contextTokens", "engine"],
+      "properties": {
+        "publicId": { "type": "string", "maxLength": 160 },
+        "quantization": { "type": "string", "maxLength": 32 },
+        "contextTokens": { "$ref": "#/$defs/metric" },
+        "engine": { "type": "string", "maxLength": 160 }
+      }
+    },
+    "status": { "enum": ["ok", "slow", "unsuitable", "quality", "pressure", null] },
+    "speed": { "enum": ["ok", "slow", "unsuitable", "pressure", null] },
+    "reason": { "enum": ["engine", "ram", "ramUnknown", "disk", "headroom", "lowmem", "thermal", "battery", "crash", "cancelled", "slowRun", null] },
+    "timingsMs": {
+      "type": "object", "additionalProperties": false,
+      "required": ["load", "coldFirst", "coldTotal", "warmFirst", "warmTotal"],
+      "properties": {
+        "load": { "$ref": "#/$defs/metric" },
+        "coldFirst": { "$ref": "#/$defs/metric" },
+        "coldTotal": { "$ref": "#/$defs/metric" },
+        "warmFirst": { "$ref": "#/$defs/metric" },
+        "warmTotal": { "$ref": "#/$defs/metric" }
+      }
+    },
+    "promptTokens": { "$ref": "#/$defs/metric" },
+    "generatedTokens": { "$ref": "#/$defs/metric" },
+    "peakMiB": { "$ref": "#/$defs/metric" },
+    "facts": {
+      "type": "object", "additionalProperties": false,
+      "required": ["passed", "total", "results"],
+      "properties": {
+        "passed": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 },
+        "results": {
+          "type": "array", "maxItems": 64,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "ok"],
+            "properties": {
+              "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+              "ok": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "device": {
+      "type": "object", "additionalProperties": false,
+      "required": ["manufacturer", "model", "soc", "androidRelease", "androidSdk", "ramClassGB"],
+      "properties": {
+        "manufacturer": { "type": "string", "maxLength": 80 },
+        "model": { "type": "string", "maxLength": 80 },
+        "soc": { "type": "string", "maxLength": 120 },
+        "androidRelease": { "type": "string", "maxLength": 32 },
+        "androidSdk": { "$ref": "#/$defs/metric" },
+        "ramClassGB": { "$ref": "#/$defs/metric" }
+      }
+    },
+    "synthetic": { "const": true }
+  },
+  "$defs": {
+    "metric": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] }
+  }
+}
