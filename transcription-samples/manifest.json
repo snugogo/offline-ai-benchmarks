@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "suiteVersion": "offline-transcription-synthetic-v1",
+  "synthetic": true,
+  "description": "Four short offline transcription fixtures synthesized from newly authored fictional English text.",
+  "format": {
+    "container": "RIFF/WAVE",
+    "encoding": "PCM signed 16-bit little-endian",
+    "sampleRateHz": 16000,
+    "channels": 1
+  },
+  "provenance": {
+    "engine": "Flite via FFmpeg lavfi flite source filter",
+    "fliteVersion": "2.2-3 (Ubuntu libflite1 package)",
+    "ffmpegVersion": "4.4.2-0ubuntu0.22.04.1",
+    "voices": [
+      "rms",
+      "slt"
+    ],
+    "command": "ffmpeg -f lavfi -i flite=textfile=<reference.txt>:voice=<voice> -af aresample=16000 -ar 16000 -ac 1 -c:a pcm_s16le -map_metadata -1 <sample.wav>",
+    "source": "Newly authored fictional text; no recorded speech, user content, or third-party media.",
+    "license": "CC0-1.0; see LICENSE.txt"
+  },
+  "samples": [
+    {
+      "id": "en-desk-001",
+      "language": "en-US",
+      "voice": "slt",
+      "file": "audio/en-desk-001.wav",
+      "referenceFile": "references/en-desk-001.txt",
+      "reference": "The blue notebook is on the wooden desk.",
+      "durationMs": 2070,
+      "sha256": "c210d4a384032e1c85bcb389d07811d030bba7829aa1d0dbdeacba8e11b58799"
+    },
+    {
+      "id": "en-meeting-002",
+      "language": "en-US",
+      "voice": "rms",
+      "file": "audio/en-meeting-002.wav",
+      "referenceFile": "references/en-meeting-002.txt",
+      "reference": "The planning meeting begins at nine thirty on Tuesday morning.",
+      "durationMs": 3950,
+      "sha256": "4812643b6352f80098492c1e77e371a02b59b12dee3d0d9c6652bd069a63728d"
+    },
+    {
+      "id": "en-order-003",
+      "language": "en-US",
+      "voice": "slt",
+      "file": "audio/en-order-003.wav",
+      "referenceFile": "references/en-order-003.txt",
+      "reference": "The order contains seventeen green pencils and four red folders.",
+      "durationMs": 4160,
+      "sha256": "be6c38f72247f51fe93fe4d9fe72c83fb5188ea7dd74002b36b459b637097dfa"
+    },
+    {
+      "id": "en-weather-004",
+      "language": "en-US",
+      "voice": "rms",
+      "file": "audio/en-weather-004.wav",
+      "referenceFile": "references/en-weather-004.txt",
+      "reference": "A light rain is expected after sunset, so please take an umbrella.",
+      "durationMs": 4805,
+      "sha256": "3ad7f421874c50fc8ea056f26bc967205036a4166ebb6621647446c4c8b773eb"
+    }
+  ]
+}

@@ -22,6 +22,14 @@ Measure how quickly a phone can summarize short notes offline and whether it pre
 4. Tap **Export benchmark** on that model's current test result. Review the displayed JSON carefully before sharing. The app uses a fresh random UUID `submissionId`; do not replace it with a name, email address, account ID, or device ID.
 5. Tap **Share / save JSON** to send the exact reviewed JSON through your chosen sharing method, or save that JSON to a file. Do not add generations, transcripts, screenshots with private data, logs, or other fields. Only share a result you are comfortable making available to the suite maintainer.
 
+## Offline transcription fixtures
+
+`transcription-samples/` adds four short, newly authored English TTS clips for no-recorder offline speech-to-text checks. The pack includes exact references, PCM WAV metadata, durations, SHA-256 hashes, synthesis provenance, redistribution terms, and [usage documentation](transcription-samples/README.md). It is separate from the Qwen summary export. Validate it locally with:
+
+```sh
+node validate-transcription.mjs
+```
+
 ## Validate and score
 
 From this directory:
@@ -46,7 +54,7 @@ No `npm install` is needed.
 
 ## Comparing runs
 
-Close heavy background apps and keep the same power mode. Record the app build, engine, model and quantization locally. Compare the cold start separately from warm medians. Keep platforms and test versions separate. An iOS qualification run can use a different number of calls and is outside the Android export contract. This task does not measure transcription, translation, BLE or Wi-Fi throughput.
+Close heavy background apps and keep the same power mode. Record the app build, engine, model and quantization locally. Compare the cold start separately from warm medians. Keep platforms and test versions separate. An iOS qualification run can use a different number of calls and is outside the Android export contract. The Qwen export does not contain transcription results; use the separate synthetic transcription fixtures for those input checks. This task does not measure translation, BLE or Wi-Fi throughput.
 
 ## Check fixture drift against Android
 

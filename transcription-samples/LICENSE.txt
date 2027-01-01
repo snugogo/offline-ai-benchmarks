@@ -1,0 +1,15 @@
+CC0 1.0 Universal (CC0-1.0)
+
+The newly authored reference transcripts and generated WAV audio fixtures in
+this directory are dedicated to the public domain under CC0 1.0 Universal.
+You may copy, modify, distribute, and use them, including for commercial
+purposes, without asking permission. The work is provided without warranties
+of any kind to the extent permitted by law.
+
+Full legal code and plain-language summary:
+https://creativecommons.org/publicdomain/zero/1.0/
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+This dedication applies only to the fixture text and generated audio files.
+FFmpeg and Flite were used as generation tools, are not included here, and
+remain under their respective licenses. No third-party recordings are included.
